@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
-import { ShieldCheck, Leaf, AlertCircle, Baby, MapleLeaf } from "lucide-react";
+import { ShieldCheck, Leaf, AlertCircle, Baby, Sprout } from "lucide-react";
 import nutritionImg from "@/assets/nutrition-safety.jpg";
 
 export const Route = createFileRoute("/nutrition-safety")({
@@ -21,7 +21,7 @@ const items = [
   { icon: ShieldCheck, title: "Food Safety Standards", body: "HACCP-aligned facility, third-party batch testing for heavy metals, microbes and pesticide residues." },
   { icon: AlertCircle, title: "Allergen Information", body: "Clear allergen icons on every product. Dedicated lines reduce the risk of cross-contamination." },
   { icon: Baby, title: "Age Suitability Guide", body: "Stage-by-stage textures and portion sizes designed with pediatric nutritionists." },
-  { icon: MapleLeaf, title: "Canadian Quality Standards", body: "Crafted under Health Canada and CFIA guidelines, sourced primarily from Canadian farms." },
+  { icon: Sprout, title: "Canadian Quality Standards", body: "Crafted under Health Canada and CFIA guidelines, sourced primarily from Canadian farms." },
 ];
 
 function Page() {
