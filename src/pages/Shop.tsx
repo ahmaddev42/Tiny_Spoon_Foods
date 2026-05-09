@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/data/products";
 
-export const Route = createFileRoute("/shop")({
-  head: () => ({
-    meta: [
-      { title: "Shop — Tiny Spoon Foods" },
-      { name: "description", content: "Browse our clean, Canadian-made baby purees, toddler meals, snacks and nutrition boosters." },
-      { property: "og:title", content: "Shop — Tiny Spoon Foods" },
-      { property: "og:description", content: "Clean, Canadian-made baby food crafted in Calgary." },
-    ],
-  }),
-  component: Shop,
-});
-
-function Shop() {
+export default function Shop() {
+  useDocumentTitle("Shop — Tiny Spoon Foods");
+  
   return (
     <>
+
       <section className="bg-secondary/20 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>

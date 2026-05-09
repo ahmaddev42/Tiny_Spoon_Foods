@@ -1,19 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Reveal } from "@/components/Reveal";
 import heroImg from "@/assets/hero-3.jpg";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Tiny Spoon Foods" },
-      { name: "description", content: "Learn about Tiny Spoon Foods — a Calgary-based baby food company built around clean, honest nutrition." },
-      { property: "og:title", content: "About — Tiny Spoon Foods" },
-      { property: "og:description", content: "A Calgary-based baby food company built around clean, honest nutrition." },
-      { property: "og:image", content: heroImg },
-    ],
-  }),
-  component: About,
-});
 
 const sections = [
   { title: "Introduction", body: "Tiny Spoon Foods began in a Calgary kitchen with a simple wish: that every baby's first foods could be as pure and lovingly made as those at home — without the daily struggle." },
@@ -23,9 +11,12 @@ const sections = [
   { title: "Why Us", body: "Because our standards are personal. Every recipe is one we'd serve our own children — transparent, allergen-aware, and crafted to support healthy growth." },
 ];
 
-function About() {
+export default function About() {
+  useDocumentTitle("About — Tiny Spoon Foods");
+  
   return (
     <>
+
       <section className="relative h-[60vh] min-h-[460px] overflow-hidden">
         <img src={heroImg} alt="Family enjoying breakfast" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-foreground/30" />

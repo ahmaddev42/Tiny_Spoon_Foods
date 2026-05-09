@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Leaf, ShieldCheck, Sparkles, MapPin } from "lucide-react";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
@@ -11,18 +12,6 @@ import catSnacks from "@/assets/cat-snacks.jpg";
 import catBoosters from "@/assets/cat-boosters.jpg";
 import nutritionImg from "@/assets/nutrition-safety.jpg";
 import calgaryImg from "@/assets/calgary.jpg";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Tiny Spoon Foods — Wholesome Baby Food, Made in Calgary" },
-      { name: "description", content: "Premium Canadian baby food: clean purees, toddler meals, healthy snacks and nutrition boosters made with love in Calgary." },
-      { property: "og:title", content: "Tiny Spoon Foods — Wholesome Baby Food, Made in Calgary" },
-      { property: "og:description", content: "Premium Canadian baby food: clean purees, toddler meals, healthy snacks and nutrition boosters made with love in Calgary." },
-    ],
-  }),
-  component: Index,
-});
 
 const categories = [
   { name: "Infant Purees", desc: "Smooth, single-ingredient first foods.", img: catPurees },
@@ -41,9 +30,12 @@ const reasons = [
   "Recyclable, baby-safe packaging you can trust",
 ];
 
-function Index() {
+export default function Home() {
+  useDocumentTitle("Tiny Spoon Foods — Wholesome Baby Food, Made in Calgary");
+  
   return (
     <>
+
       <HeroSlideshow />
 
       {/* BRAND OVERVIEW */}

@@ -1,20 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Reveal } from "@/components/Reveal";
 import { ShieldCheck, Leaf, AlertCircle, Baby, Sprout } from "lucide-react";
 import nutritionImg from "@/assets/nutrition-safety.jpg";
-
-export const Route = createFileRoute("/nutrition-safety")({
-  head: () => ({
-    meta: [
-      { title: "Nutrition & Safety — Tiny Spoon Foods" },
-      { name: "description", content: "Transparent nutrition, ingredient sourcing, allergen guidance and Canadian quality standards behind every Tiny Spoon jar." },
-      { property: "og:title", content: "Nutrition & Safety — Tiny Spoon Foods" },
-      { property: "og:description", content: "Transparent nutrition for growing families." },
-      { property: "og:image", content: nutritionImg },
-    ],
-  }),
-  component: Page,
-});
 
 const items = [
   { icon: Leaf, title: "Ingredients & Nutrition", body: "Single-origin produce, organic where possible, with full nutrient breakdowns on every label." },
@@ -24,9 +11,12 @@ const items = [
   { icon: Sprout, title: "Canadian Quality Standards", body: "Crafted under Health Canada and CFIA guidelines, sourced primarily from Canadian farms." },
 ];
 
-function Page() {
+export default function NutritionSafety() {
+  useDocumentTitle("Nutrition & Safety — Tiny Spoon Foods");
+  
   return (
     <>
+
       <section className="bg-accent/30 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>

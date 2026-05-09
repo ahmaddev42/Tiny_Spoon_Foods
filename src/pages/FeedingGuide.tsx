@@ -1,17 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Reveal } from "@/components/Reveal";
-
-export const Route = createFileRoute("/feeding-guide")({
-  head: () => ({
-    meta: [
-      { title: "Feeding Guide — Tiny Spoon Foods" },
-      { name: "description", content: "Helpful guidance for every infant feeding stage — from first purees to confident toddler eaters." },
-      { property: "og:title", content: "Feeding Guide — Tiny Spoon Foods" },
-      { property: "og:description", content: "Helpful guidance for healthy infant nutrition." },
-    ],
-  }),
-  component: Page,
-});
 
 const stages = [
   { age: "4–6 mo", title: "Infant Feeding Stages", body: "Watch for readiness cues: head control, tongue-thrust loss and curiosity at meals before introducing first tastes." },
@@ -21,9 +9,12 @@ const stages = [
   { age: "12+ mo", title: "FAQs for Parents", body: "Find answers about portion sizes, allergens, picky eating and balancing breast/formula with solids." },
 ];
 
-function Page() {
+export default function FeedingGuide() {
+  useDocumentTitle("Feeding Guide — Tiny Spoon Foods");
+  
   return (
     <>
+
       <section className="bg-peach/30 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
