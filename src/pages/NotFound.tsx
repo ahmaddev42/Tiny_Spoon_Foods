@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function NotFound() {
-  useDocumentTitle("404 - Page Not Found — Tiny Spoon Foods");
+  useDocumentTitle("Tiny Spoon Foods");
   
   return (
     <>

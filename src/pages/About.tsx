@@ -34,7 +34,7 @@ const whyUsCards = [
 ];
 
 export default function About() {
-  useDocumentTitle("About — Tiny Spoon Foods");
+  useDocumentTitle("Tiny Spoon Foods");
   useScrollToHash();
 
   return (
@@ -43,8 +43,8 @@ export default function About() {
       <section id="introduction" className="relative h-[60vh] min-h-[460px] overflow-hidden">
         <img src={heroImg} alt="About Tiny Spoon Foods" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-foreground/30" />
-        <div className="relative mx-auto max-w-7xl px-5 md:px-8 h-full flex items-end pb-16 text-background">
-          <div className="max-w-4xl">
+        <div className="relative mx-auto max-w-7xl px-5 md:px-8 h-full flex items-end pb-12 text-background">
+          <div className="max-w-4xl mb-8">
             <Reveal>
               <h1 className="font-display text-5xl md:text-7xl leading-[1.05]">About Tiny Spoon Foods</h1>
               <p className="mt-6 text-lg md:text-xl text-background/90 leading-relaxed max-w-3xl">

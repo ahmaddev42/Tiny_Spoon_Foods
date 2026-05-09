@@ -10,7 +10,7 @@ import catSnacks from "@/assets/cat-snacks.jpg";
 import catBoosters from "@/assets/cat-boosters.jpg";
 
 export default function Shop() {
-  useDocumentTitle("Shop — Tiny Spoon Foods");
+  useDocumentTitle("Tiny Spoon Foods");
   useScrollToHash();
   
   const infantPurees = getCategoryProducts("infant-purees");

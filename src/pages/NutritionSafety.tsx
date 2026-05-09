@@ -57,7 +57,7 @@ const sourcingPoints = [
 ];
 
 export default function NutritionSafety() {
-  useDocumentTitle("Nutrition & Safety — Tiny Spoon Foods");
+  useDocumentTitle("Tiny Spoon Foods");
   useScrollToHash();
 
   return (

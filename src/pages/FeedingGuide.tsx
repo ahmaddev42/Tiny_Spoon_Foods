@@ -60,7 +60,7 @@ const feedingPractices = [
 ];
 
 export default function FeedingGuide() {
-  useDocumentTitle("Feeding Guide — Tiny Spoon Foods");
+  useDocumentTitle("Tiny Spoon Foods");
   useScrollToHash();
 
   return (

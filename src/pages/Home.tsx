@@ -52,7 +52,7 @@ const reasons = [
 ];
 
 export default function Home() {
-  useDocumentTitle("Tiny Spoon Foods — Healthy Infant Foods Made for Growing Canadian Families");
+  useDocumentTitle("Tiny Spoon Foods");
   useScrollToHash();
   
   const featuredProducts = getCategoryProducts("infant-purees");

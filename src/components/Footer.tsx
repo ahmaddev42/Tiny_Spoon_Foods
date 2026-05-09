@@ -4,23 +4,23 @@ import logo from "@/assets/tiny-spoon-foods.png";
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background mt-24">
+    <footer className="bg-muted/60 text-foreground mt-24 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-1">
-          <div className="mb-4 pl-4">
-            <img src={logo} alt="Tiny Spoon Foods" className="h-12 w-auto brightness-0 invert scale-[4.5] origin-left" />
+          <div className="mb-4">
+            <img src={logo} alt="Tiny Spoon Foods" className="h-12 w-auto scale-[4.5] origin-left" />
           </div>
-          <p className="text-sm text-background/70 leading-relaxed">
+          <p className="text-sm text-foreground/70 leading-relaxed">
             Healthy Infant Nutrition for Canadian Families
           </p>
           <div className="mt-5 flex gap-3">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors">
               <Facebook size={16} />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors">
               <Instagram size={16} />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-primary/10 hover:bg-primary hover:text-primary-foreground transition-colors">
               <Twitter size={16} />
             </a>
           </div>
@@ -47,7 +47,7 @@ export function Footer() {
         
         <div>
           <h4 className="font-display text-lg mb-4">Contact</h4>
-          <div className="space-y-3 text-sm text-background/70">
+          <div className="space-y-3 text-sm text-foreground/70">
             <div className="flex items-start gap-2">
               <MapPin size={16} className="mt-0.5 shrink-0" />
               <div>
@@ -66,8 +66,8 @@ export function Footer() {
         </div>
       </div>
       
-      <div className="border-t border-background/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-background/60">
+      <div className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-foreground/60">
           <p>© {new Date().getFullYear()} Tiny Spoon Foods. All rights reserved.</p>
           <p>Proudly Canadian 🍁</p>
         </div>
@@ -77,13 +77,17 @@ export function Footer() {
 }
 
 function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+  const handleClick = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div>
       <h4 className="font-display text-lg mb-4">{title}</h4>
-      <ul className="space-y-2 text-sm text-background/70">
+      <ul className="space-y-2 text-sm text-foreground/70">
         {links.map(([label, to]) => (
           <li key={label}>
-            <Link to={to} className="hover:text-primary transition-colors">
+            <Link to={to} onClick={handleClick} className="hover:text-primary transition-colors">
               {label}
             </Link>
           </li>
