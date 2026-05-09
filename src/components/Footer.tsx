@@ -1,35 +1,75 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Mail, MapPin } from "lucide-react";
+import { Instagram, Facebook, Twitter, Mail, MapPin } from "lucide-react";
+import logo from "@/assets/tiny-spoon-foods.png";
 
 export function Footer() {
   return (
     <footer className="bg-foreground text-background mt-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-1">
-          <div className="flex items-center gap-2">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground font-display text-lg">t</span>
-            <span className="font-display text-xl">Tiny Spoon Foods</span>
+          <div className="mb-4 pl-4">
+            <img src={logo} alt="Tiny Spoon Foods" className="h-12 w-auto brightness-0 invert scale-[4.5] origin-left" />
           </div>
-          <p className="mt-4 text-sm text-background/70 leading-relaxed">Clean, wholesome nutrition crafted in Calgary for Canada's littlest eaters.</p>
+          <p className="text-sm text-background/70 leading-relaxed">
+            Healthy Infant Nutrition for Canadian Families
+          </p>
           <div className="mt-5 flex gap-3">
-            <a href="#" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors"><Instagram size={16} /></a>
-            <a href="#" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors"><Facebook size={16} /></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+              <Facebook size={16} />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+              <Instagram size={16} />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="grid h-9 w-9 place-items-center rounded-full bg-background/10 hover:bg-primary transition-colors">
+              <Twitter size={16} />
+            </a>
           </div>
         </div>
-        <FooterCol title="Shop" links={[["Infant Purees", "/shop"], ["Toddler Meals", "/shop"], ["Healthy Snacks", "/shop"], ["Nutrition Boosters", "/shop"]]} />
-        <FooterCol title="Learn" links={[["About", "/about"], ["Nutrition & Safety", "/nutrition-safety"], ["Feeding Guide", "/feeding-guide"], ["FAQs", "/feeding-guide"]]} />
+        
+        <FooterCol 
+          title="Shop" 
+          links={[
+            ["Infant Purees", "/shop#infant-purees"], 
+            ["Toddler Meals", "/shop#toddler-meals"], 
+            ["Healthy Snacks", "/shop#healthy-snacks"], 
+            ["Nutrition Boosters", "/shop#nutrition-boosters"]
+          ]} 
+        />
+        
+        <FooterCol 
+          title="Learn" 
+          links={[
+            ["Nutrition & Safety", "/nutrition-safety"], 
+            ["About", "/about"], 
+            ["Feeding Guide", "/feeding-guide"]
+          ]} 
+        />
+        
         <div>
-          <h4 className="font-display text-lg mb-4">Stay in touch</h4>
-          <div className="space-y-2 text-sm text-background/70">
-            <p className="flex items-center gap-2"><MapPin size={14}/> Calgary, Alberta, Canada</p>
-            <p className="flex items-center gap-2"><Mail size={14}/> hello@tinyspoonfoods.ca</p>
+          <h4 className="font-display text-lg mb-4">Contact</h4>
+          <div className="space-y-3 text-sm text-background/70">
+            <div className="flex items-start gap-2">
+              <MapPin size={16} className="mt-0.5 shrink-0" />
+              <div>
+                <p>Unit -13 2115 27 Ave NE</p>
+                <p>Calgary, AB T2E 7E4</p>
+                <p className="mt-1">Canada</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Mail size={16} className="shrink-0" />
+              <a href="mailto:info@tinyspoonfoods.com" className="hover:text-primary transition-colors">
+                info@tinyspoonfoods.com
+              </a>
+            </div>
           </div>
         </div>
       </div>
+      
       <div className="border-t border-background/10">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-wrap items-center justify-between text-xs text-background/60">
-          <p>© {new Date().getFullYear()} Tiny Spoon Foods. Proudly Canadian.</p>
-          <p>Made with care in Calgary 🍁</p>
+        <div className="mx-auto max-w-7xl px-5 md:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-background/60">
+          <p>© {new Date().getFullYear()} Tiny Spoon Foods. All rights reserved.</p>
+          <p>Proudly Canadian 🍁</p>
         </div>
       </div>
     </footer>
@@ -41,8 +81,12 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
     <div>
       <h4 className="font-display text-lg mb-4">{title}</h4>
       <ul className="space-y-2 text-sm text-background/70">
-        {links.map(([l, to]) => (
-          <li key={l}><Link to={to} className="hover:text-primary transition-colors">{l}</Link></li>
+        {links.map(([label, to]) => (
+          <li key={label}>
+            <Link to={to} className="hover:text-primary transition-colors">
+              {label}
+            </Link>
+          </li>
         ))}
       </ul>
     </div>

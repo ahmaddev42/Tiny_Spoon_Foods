@@ -8,21 +8,18 @@ import hero3 from "@/assets/hero-3.jpg";
 const slides = [
   {
     image: hero1,
-    eyebrow: "Tiny Spoon Foods",
-    h1: "Wholesome First Bites for Your Little One",
-    p: "Lovingly crafted baby food made with clean, Canadian-sourced ingredients — designed for every stage of your baby's journey.",
+    h1: "Healthy Infant Foods Made for Growing Canadian Families",
+    p: "Nutrient-rich infant meals and snacks crafted with clean ingredients, transparent nutrition, and parent-focused trust",
   },
   {
     image: hero2,
-    eyebrow: "Pure & Honest",
-    h1: "Real Ingredients. Nothing Hidden.",
-    p: "No fillers. No preservatives. Just gentle, nutrient-rich purees and meals you can trust to nourish growing bodies.",
+    h1: "Clean Ingredients. Thoughtful Nutrition. Trusted by Parents",
+    p: "Tiny Spoon Foods helps parents provide safe, balanced, and convenient food options for infants and toddlers across Canada",
   },
   {
     image: hero3,
-    eyebrow: "Made in Calgary",
-    h1: "Nutrition Built for Canadian Families",
-    p: "From our Calgary kitchen to your highchair — every spoonful follows Canada's highest food safety and quality standards.",
+    h1: "Calgary-Based Infant Food Brand Supporting Healthy Early Development",
+    p: "Carefully prepared foods designed to support infant growth, nutrition, and modern family lifestyles",
   },
 ];
 
@@ -57,20 +54,24 @@ export function HeroSlideshow() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-2xl text-background"
+            className="max-w-3xl text-background"
           >
-            <span className="inline-block rounded-full border border-background/30 bg-background/10 backdrop-blur px-4 py-1.5 text-xs uppercase tracking-[0.2em]">
-              {s.eyebrow}
-            </span>
-            <h1 className="mt-5 font-display text-5xl md:text-7xl leading-[1.05]">{s.h1}</h1>
-            <p className="mt-5 max-w-xl text-base md:text-lg text-background/85 leading-relaxed">{s.p}</p>
+            <h1 className="font-display text-5xl md:text-7xl leading-[1.05]">{s.h1}</h1>
+            <p className="mt-5 max-w-2xl text-base md:text-lg text-background/90 leading-relaxed">{s.p}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/shop" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-all hover:gap-3">
-                Shop Our Range →
+                Shop Now →
               </Link>
-              <Link to="/about" className="inline-flex items-center gap-2 rounded-full border border-background/40 bg-background/10 backdrop-blur px-7 py-3.5 text-sm font-medium text-background hover:bg-background/20 transition-colors">
-                Our Story
-              </Link>
+              {i === 0 && (
+                <Link to="/about" className="inline-flex items-center gap-2 rounded-full border border-background/40 bg-background/10 backdrop-blur px-7 py-3.5 text-sm font-medium text-background hover:bg-background/20 transition-colors">
+                  Learn More
+                </Link>
+              )}
+              {i === 1 && (
+                <Link to="/shop" className="inline-flex items-center gap-2 rounded-full border border-background/40 bg-background/10 backdrop-blur px-7 py-3.5 text-sm font-medium text-background hover:bg-background/20 transition-colors">
+                  Explore Products
+                </Link>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>

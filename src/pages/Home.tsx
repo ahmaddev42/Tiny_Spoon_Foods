@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, Leaf, ShieldCheck, Sparkles, MapPin } from "lucide-react";
+import { Check } from "lucide-react";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
+import { useScrollToHash } from "@/hooks/useScrollToHash";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Reveal } from "@/components/Reveal";
 import { ProductCard } from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { getCategoryProducts } from "@/data/products";
 import catPurees from "@/assets/cat-purees.jpg";
 import catMeals from "@/assets/cat-meals.jpg";
 import catSnacks from "@/assets/cat-snacks.jpg";
@@ -14,61 +15,76 @@ import nutritionImg from "@/assets/nutrition-safety.jpg";
 import calgaryImg from "@/assets/calgary.jpg";
 
 const categories = [
-  { name: "Infant Purees", desc: "Smooth, single-ingredient first foods.", img: catPurees },
-  { name: "Toddler Meals", desc: "Balanced meals for tiny adventurers.", img: catMeals },
-  { name: "Healthy Snacks", desc: "Wholesome bites between meals.", img: catSnacks },
-  { name: "Nutrition Boosters", desc: "Pure boosts of essential nutrients.", img: catBoosters },
+  { 
+    name: "Infant Purees", 
+    desc: "Smooth nutrient-rich purees made for early feeding stages", 
+    img: catPurees,
+    link: "/shop#infant-purees"
+  },
+  { 
+    name: "Toddler Meals", 
+    desc: "Balanced ready-to-eat meals for growing toddlers", 
+    img: catMeals,
+    link: "/shop#toddler-meals"
+  },
+  { 
+    name: "Healthy Snacks", 
+    desc: "Soft snacks and bites designed for little hands", 
+    img: catSnacks,
+    link: "/shop#healthy-snacks"
+  },
+  { 
+    name: "Nutrition Boosters", 
+    desc: "Functional blends and healthy nutrition support products", 
+    img: catBoosters,
+    link: "/shop#nutrition-boosters"
+  },
 ];
 
 const reasons = [
-  "Carefully selected, clean ingredients with no fillers",
-  "Calgary-based, locally crafted in small batches",
-  "Designed by parents, reviewed by nutrition experts",
-  "Meets and exceeds Canadian food safety standards",
-  "Allergen-aware recipes with transparent labeling",
-  "Stage-appropriate textures for every age",
-  "Recyclable, baby-safe packaging you can trust",
+  "Carefully selected ingredients",
+  "Transparent nutrition information",
+  "Infant and toddler age suitability guidance",
+  "Parent-focused product development",
+  "Calgary-based Canadian business",
+  "Mobile-friendly and convenient online shopping",
+  "Designed for busy modern families",
 ];
 
 export default function Home() {
-  useDocumentTitle("Tiny Spoon Foods — Wholesome Baby Food, Made in Calgary");
+  useDocumentTitle("Tiny Spoon Foods — Healthy Infant Foods Made for Growing Canadian Families");
+  useScrollToHash();
   
+  const featuredProducts = getCategoryProducts("infant-purees");
+
   return (
     <>
-
       <HeroSlideshow />
 
-      {/* BRAND OVERVIEW */}
+      {/* INTRODUCTION / BRAND OVERVIEW */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-32">
-        <div className="grid gap-16 md:grid-cols-2">
+        <div className="max-w-4xl mx-auto text-center">
           <Reveal>
-            <span className="inline-block rounded-full bg-secondary/30 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-walnut">Our Story</span>
-            <h2 className="mt-5 font-display text-4xl md:text-6xl leading-[1.05]">
-              Tiny spoons.<br /><span className="text-primary">Big nourishment.</span>
+            <h2 className="font-display text-4xl md:text-5xl leading-tight">
+              Premium Infant Nutrition for Modern Families
             </h2>
-          </Reveal>
-          <Reveal delay={0.15} className="space-y-8">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-primary mb-2">Our Mission</p>
-              <p className="text-lg text-foreground/80 leading-relaxed">To make clean, honest nutrition the easiest choice for every Canadian family — one tiny spoon at a time.</p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-primary mb-2">Our Vision</p>
-              <p className="text-lg text-foreground/80 leading-relaxed">A future where every baby in Canada starts life with food that's pure, safe, and made with care close to home.</p>
-            </div>
+            <p className="mt-6 text-lg text-foreground/80 leading-relaxed">
+              Tiny Spoon Foods is a Calgary-based e-commerce infant food brand focused on providing healthy, nutrient-rich packaged foods for infants and young children. Our products are created with carefully selected ingredients, balanced nutrition principles, and a strong commitment to transparency, safety, and quality.
+            </p>
+            <p className="mt-4 text-lg text-foreground/80 leading-relaxed">
+              We believe parents deserve convenient food options they can trust. Our mission is to support healthier early childhood nutrition while helping Canadian families access premium infant foods designed for modern lifestyles.
+            </p>
           </Reveal>
         </div>
       </section>
 
-      {/* CATEGORIES */}
+      {/* SHOP BY CATEGORY */}
       <section className="bg-muted/40 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-14">
+          <div className="text-center mb-14">
             <Reveal>
-              <span className="text-xs uppercase tracking-[0.2em] text-primary">Shop by Category</span>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl">Made for every stage</h2>
+              <h2 className="font-display text-4xl md:text-5xl">Shop by Category</h2>
             </Reveal>
-            <Reveal delay={0.1}><Link to="/shop" className="text-sm font-medium text-primary hover:underline">View all products →</Link></Reveal>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {categories.map((c, i) => (
@@ -79,14 +95,14 @@ export default function Home() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Link to="/shop" className="group block overflow-hidden rounded-3xl bg-card border border-border hover:shadow-[0_30px_60px_-25px_rgba(148,123,103,0.35)] transition-all">
+                <Link to={c.link} className="group block overflow-hidden rounded-3xl bg-card border border-border hover:shadow-[0_30px_60px_-25px_rgba(148,123,103,0.35)] transition-all">
                   <div className="aspect-[4/5] overflow-hidden">
                     <img src={c.img} alt={c.name} loading="lazy" width={800} height={1000} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="p-6">
                     <h3 className="font-display text-xl">{c.name}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{c.desc}</p>
-                    <span className="mt-4 inline-flex text-sm font-medium text-primary">Explore →</span>
+                    <span className="mt-4 inline-flex text-sm font-medium text-primary">Shop Category →</span>
                   </div>
                 </Link>
               </motion.div>
@@ -95,18 +111,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHY PARENTS CHOOSE US */}
+      {/* WHY PARENTS CHOOSE TINY SPOON FOODS */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.2fr] items-center">
+        <div className="max-w-4xl mx-auto">
           <Reveal>
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">Why Parents Choose Us</span>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl leading-tight">A standard you can <span className="text-primary">taste & trust.</span></h2>
-            <p className="mt-5 text-foreground/70 max-w-md">Every jar of Tiny Spoon is built around a promise: nothing artificial, nothing rushed, nothing your family wouldn't recognize.</p>
-            <div className="mt-8 flex gap-3">
-              <Sparkles className="text-accent" />
-              <Leaf className="text-secondary" />
-              <ShieldCheck className="text-primary" />
-            </div>
+            <h2 className="font-display text-4xl md:text-5xl leading-tight text-center mb-12">
+              Why Canadian Parents Trust Tiny Spoon Foods
+            </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <ul className="space-y-3">
@@ -128,42 +139,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURED PRODUCTS */}
-      <section className="bg-muted/40 py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal>
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">Bestsellers</span>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl mb-12">Tiny jars, big love.</h2>
-          </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* NUTRITION & SAFETY */}
+      {/* NUTRITION & FOOD SAFETY */}
       <section className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-32">
         <div className="grid gap-12 lg:grid-cols-2 items-center">
           <Reveal>
             <div className="overflow-hidden rounded-[2rem] aspect-[4/5]">
-              <img src={nutritionImg} alt="Mother feeding baby with a wooden spoon" loading="lazy" width={1200} height={1200} className="h-full w-full object-cover" />
+              <img src={nutritionImg} alt="Nutrition, Safety & Ingredient Transparency" loading="lazy" width={1200} height={1200} className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.15}>
-            <span className="text-xs uppercase tracking-[0.2em] text-primary">Nutrition & Safety</span>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl leading-tight">Held to a higher standard, every spoonful.</h2>
-            <p className="mt-5 text-foreground/75 leading-relaxed">From soil to spoon, we follow rigorous Canadian food safety practices. Every batch is third-party tested for purity, with full transparency on ingredients, allergens, and nutritional value.</p>
-            <ul className="mt-8 space-y-3">
-              {["Cold-pressed & gently steamed","Lab-tested for heavy metals","Allergen-aware preparation","Recipes reviewed by pediatric nutritionists"].map((x) => (
-                <li key={x} className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-primary" />{x}</li>
-              ))}
-            </ul>
-            <Link to="/nutrition-safety" className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-primary transition-colors">Learn more →</Link>
+            <h2 className="font-display text-4xl md:text-5xl leading-tight">
+              Nutrition, Safety & Ingredient Transparency
+            </h2>
+            <p className="mt-5 text-foreground/75 leading-relaxed">
+              Tiny Spoon Foods is committed to creating products that prioritize infant safety, balanced nutrition, and ingredient transparency. Every product is developed with careful attention to quality standards, responsible sourcing, and parent trust.
+            </p>
+            <p className="mt-4 text-foreground/75 leading-relaxed">
+              Product pages include detailed nutrition information, ingredient lists, allergen guidance, storage instructions, and age suitability recommendations to help parents make informed decisions.
+            </p>
+            <Link to="/nutrition-safety" className="mt-8 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background hover:bg-primary transition-colors">
+              Learn More →
+            </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* CALGARY */}
+      {/* FEEDING GUIDE PREVIEW */}
+      <section className="bg-muted/40 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="text-center mb-14">
+            <Reveal>
+              <h2 className="font-display text-4xl md:text-5xl">Feeding Guide</h2>
+            </Reveal>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              { title: "Infant Feeding Stages", desc: "Guidance for introducing foods at different ages" },
+              { title: "Nutrition Tips for Parents", desc: "Helpful feeding and nutrition recommendations" },
+              { title: "Introducing New Foods", desc: "Safe ways to expand infant food choices" }
+            ].map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <Link to="/feeding-guide" className="block rounded-3xl bg-card border border-border p-8 hover:border-primary/40 transition-colors h-full">
+                  <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+                  <p className="text-foreground/70">{item.desc}</p>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CANADIAN & CALGARY IDENTITY */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
           <img src={calgaryImg} alt="Calgary skyline with the Rockies" loading="lazy" width={1600} height={900} className="h-full w-full object-cover" />
@@ -171,12 +203,32 @@ export default function Home() {
         </div>
         <div className="relative mx-auto max-w-7xl px-5 md:px-8 py-28 md:py-36 text-background">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full bg-background/15 backdrop-blur border border-background/30 px-4 py-1.5 text-xs uppercase tracking-[0.2em]">
-              <MapPin size={12} /> Alberta, Canada
-            </span>
-            <h2 className="mt-5 font-display text-5xl md:text-7xl leading-[1.05] max-w-3xl">Proudly <span className="text-accent">Calgary-Based.</span></h2>
-            <p className="mt-6 max-w-xl text-background/85 text-lg leading-relaxed">Born under the big skies of Alberta, Tiny Spoon Foods is rooted in a love for Canadian families and the wholesome ingredients our country grows best.</p>
-            <Link to="/about" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">Meet the team →</Link>
+            <h2 className="font-display text-5xl md:text-6xl leading-tight max-w-3xl">
+              Proudly Calgary-Based, Focused on Canadian Families
+            </h2>
+            <p className="mt-6 max-w-2xl text-background/90 text-lg leading-relaxed">
+              Tiny Spoon Foods is proudly based in Calgary, Alberta, with a mission to support Canadian families through trusted nutrition and responsible business practices. The company aims to support local economic growth through Canadian partnerships, local hiring, and domestic business development.
+            </p>
+            <Link to="/about" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+              Learn About Us →
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FINAL CTA SECTION */}
+      <section className="mx-auto max-w-7xl px-5 md:px-8 py-24 md:py-32">
+        <div className="text-center max-w-3xl mx-auto">
+          <Reveal>
+            <h2 className="font-display text-4xl md:text-5xl leading-tight">
+              Healthy Nutrition Starts with Tiny Spoon Foods
+            </h2>
+            <p className="mt-6 text-lg text-foreground/75">
+              Explore healthy infant foods designed for modern Canadian families
+            </p>
+            <Link to="/shop" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+              Shop Now →
+            </Link>
           </Reveal>
         </div>
       </section>

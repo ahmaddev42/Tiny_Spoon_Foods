@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
+import logo from "@/assets/tiny-spoon-foods.png";
 
 type MenuKey = "shop" | "nutrition" | "about" | "guide";
 
@@ -20,10 +21,25 @@ const MENUS: MenuItem[] = [
     label: "Shop",
     to: "/shop",
     links: [
-      { label: "Infant Purees", to: "/shop" },
-      { label: "Toddler Meals", to: "/shop" },
-      { label: "Healthy Snacks", to: "/shop" },
-      { label: "Nutrition Boosters", to: "/shop" },
+      { label: "Sweet Potato Puree", to: "/shop#infant-purees" },
+      { label: "Carrot & Pumpkin Puree", to: "/shop#infant-purees" },
+      { label: "Apple Banana Puree", to: "/shop#infant-purees" },
+      { label: "Pear Oat Puree", to: "/shop#infant-purees" },
+      { label: "Avocado Spinach Blend", to: "/shop#infant-purees" },
+      { label: "Vegetable Rice Bowl", to: "/shop#toddler-meals" },
+      { label: "Lentil & Veggie Blend", to: "/shop#toddler-meals" },
+      { label: "Chicken Veggie Pasta", to: "/shop#toddler-meals" },
+      { label: "Quinoa Vegetable Mix", to: "/shop#toddler-meals" },
+      { label: "Mild Curry Rice Bowl", to: "/shop#toddler-meals" },
+      { label: "Fruit Oat Bites", to: "/shop#healthy-snacks" },
+      { label: "Banana Teething Snacks", to: "/shop#healthy-snacks" },
+      { label: "Yogurt Fruit Melts", to: "/shop#healthy-snacks" },
+      { label: "Mini Veggie Crackers", to: "/shop#healthy-snacks" },
+      { label: "Soft Granola Bites", to: "/shop#healthy-snacks" },
+      { label: "Iron-Rich Blend", to: "/shop#nutrition-boosters" },
+      { label: "Protein Smoothie Mix", to: "/shop#nutrition-boosters" },
+      { label: "Healthy Breakfast Mix", to: "/shop#nutrition-boosters" },
+      { label: "Omega Nutrition Blend", to: "/shop#nutrition-boosters" },
     ],
     feature: {
       title: "Clean nutrition designed for growing Canadian families",
@@ -35,11 +51,11 @@ const MENUS: MenuItem[] = [
     label: "Nutrition & Safety",
     to: "/nutrition-safety",
     links: [
-      { label: "Ingredients & Nutrition", to: "/nutrition-safety" },
-      { label: "Food Safety Standards", to: "/nutrition-safety" },
-      { label: "Allergen Information", to: "/nutrition-safety" },
-      { label: "Age Suitability Guide", to: "/feeding-guide" },
-      { label: "Canadian Quality Standards", to: "/nutrition-safety" },
+      { label: "Ingredients & Nutrition", to: "/nutrition-safety#ingredients" },
+      { label: "Food Safety Standards", to: "/nutrition-safety#food-safety" },
+      { label: "Allergen Information", to: "/nutrition-safety#allergen-information" },
+      { label: "Age Suitability Guide", to: "/nutrition-safety#age-suitability" },
+      { label: "Canadian Quality Standards", to: "/nutrition-safety#canadian-quality" },
     ],
     feature: { title: "Transparent nutrition for growing families" },
   },
@@ -48,11 +64,11 @@ const MENUS: MenuItem[] = [
     label: "About",
     to: "/about",
     links: [
-      { label: "Introduction", to: "/about" },
-      { label: "About the Company", to: "/about" },
-      { label: "Our Mission", to: "/about" },
-      { label: "Our Vision", to: "/about" },
-      { label: "Why Us", to: "/about" },
+      { label: "Introduction", to: "/about#introduction" },
+      { label: "About the Company", to: "/about#about-company" },
+      { label: "Our Mission", to: "/about#mission" },
+      { label: "Our Vision", to: "/about#vision" },
+      { label: "Why Us", to: "/about#why-us" },
     ],
   },
   {
@@ -60,11 +76,11 @@ const MENUS: MenuItem[] = [
     label: "Feeding Guide",
     to: "/feeding-guide",
     links: [
-      { label: "Infant Feeding Stages", to: "/feeding-guide" },
-      { label: "Age Suitability Guide", to: "/feeding-guide" },
-      { label: "Nutrition Tips for Parents", to: "/feeding-guide" },
-      { label: "Introducing New Foods", to: "/feeding-guide" },
-      { label: "FAQs for Parents", to: "/feeding-guide" },
+      { label: "Infant Feeding Stages", to: "/feeding-guide#feeding-stages" },
+      { label: "Age Suitability Guide", to: "/feeding-guide#age-suitability" },
+      { label: "Nutrition Tips for Parents", to: "/feeding-guide#nutrition-tips" },
+      { label: "Introducing New Foods", to: "/feeding-guide#introducing-foods" },
+      { label: "FAQs for Parents", to: "/feeding-guide#faqs" },
     ],
     feature: { title: "Helpful guidance for healthy infant nutrition" },
   },
@@ -108,10 +124,9 @@ export function Header() {
         }`}
         onMouseLeave={() => setOpen(null)}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-          <Link to="/" className="flex items-center gap-2 group">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground font-display text-lg">t</span>
-            <span className="font-display text-xl tracking-tight">Tiny Spoon <span className="text-primary">Foods</span></span>
+        <div className="mx-auto flex h-24 max-w-7xl items-center justify-between px-5 md:px-8">
+          <Link to="/" className="flex items-center gap-3 group pl-16 mt-2">
+            <img src={logo} alt="Tiny Spoon Foods" className="h-14 w-auto scale-[4.0]" />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">
@@ -128,8 +143,11 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <Link to="/shop" className="hidden md:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors">
+              <ShoppingBag size={16} /> Cart
+            </Link>
             <Link to="/shop" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-              <ShoppingBag size={16} /> Shop
+              <ShoppingBag size={16} /> Shop Now
             </Link>
             <button 
               onClick={() => setMobile(true)} 
@@ -154,7 +172,7 @@ export function Header() {
             >
               <div className="mx-auto max-w-7xl px-8 pb-6">
                 <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_80px_-20px_rgba(148,123,103,0.25)]">
-                  <MegaPanel item={MENUS.find((m) => m.key === open)!} />
+                  <MegaPanel item={MENUS.find((m) => m.key === open)!} onClose={() => setOpen(null)} />
                 </div>
               </div>
             </motion.div>
@@ -189,9 +207,8 @@ export function Header() {
               >
                 {/* Header */}
                 <div className="flex items-center justify-between p-5 border-b bg-background sticky top-0 z-10 shadow-sm">
-                  <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground font-display text-sm">t</span>
-                    <span className="font-display text-lg">Menu</span>
+                  <div className="flex items-center gap-3 pl-4">
+                    <img src={logo} alt="Tiny Spoon Foods" className="h-10 w-auto scale-[4.5]" />
                   </div>
                   <button 
                     onClick={() => setMobile(false)} 
@@ -260,7 +277,111 @@ export function Header() {
   );
 }
 
-function MegaPanel({ item }: { item: MenuItem }) {
+function MegaPanel({ item, onClose }: { item: MenuItem; onClose: () => void }) {
+  // Special layout for Shop menu with 4 columns
+  if (item.key === "shop") {
+    const infantPurees = item.links.slice(0, 5);
+    const toddlerMeals = item.links.slice(5, 10);
+    const healthySnacks = item.links.slice(10, 15);
+    const nutritionBoosters = item.links.slice(15, 19);
+    
+    return (
+      <div className="grid md:grid-cols-[1.5fr_1fr]">
+        <div className="p-8 md:p-10">
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-6">{item.label}</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+            {/* Column 1: Infant Purees */}
+            <div>
+              <h4 className="font-medium text-sm text-primary mb-3">INFANT PUREES</h4>
+              <ul className="space-y-2">
+                {infantPurees.map((l, i) => (
+                  <motion.li
+                    key={l.label}
+                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.03 }}
+                  >
+                    <Link to={l.to} onClick={onClose} className="group flex items-start text-sm hover:text-primary transition-colors">
+                      <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary mr-1">→</span>
+                      <span>{l.label}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            
+            {/* Column 2: Toddler Meals */}
+            <div>
+              <h4 className="font-medium text-sm text-primary mb-3">TODDLER MEALS</h4>
+              <ul className="space-y-2">
+                {toddlerMeals.map((l, i) => (
+                  <motion.li
+                    key={l.label}
+                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: (i + 5) * 0.03 }}
+                  >
+                    <Link to={l.to} onClick={onClose} className="group flex items-start text-sm hover:text-primary transition-colors">
+                      <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary mr-1">→</span>
+                      <span>{l.label}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            
+            {/* Column 3: Healthy Snacks */}
+            <div>
+              <h4 className="font-medium text-sm text-primary mb-3">HEALTHY SNACKS</h4>
+              <ul className="space-y-2">
+                {healthySnacks.map((l, i) => (
+                  <motion.li
+                    key={l.label}
+                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: (i + 10) * 0.03 }}
+                  >
+                    <Link to={l.to} onClick={onClose} className="group flex items-start text-sm hover:text-primary transition-colors">
+                      <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary mr-1">→</span>
+                      <span>{l.label}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            
+            {/* Column 4: Nutrition Boosters */}
+            <div>
+              <h4 className="font-medium text-sm text-primary mb-3">NUTRITION BOOSTERS</h4>
+              <ul className="space-y-2">
+                {nutritionBoosters.map((l, i) => (
+                  <motion.li
+                    key={l.label}
+                    initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: (i + 15) * 0.03 }}
+                  >
+                    <Link to={l.to} onClick={onClose} className="group flex items-start text-sm hover:text-primary transition-colors">
+                      <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary mr-1">→</span>
+                      <span>{l.label}</span>
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {item.feature && (
+          <div className="relative bg-gradient-to-br from-secondary/30 via-accent/40 to-primary/20 p-10 flex flex-col justify-end min-h-[280px]">
+            <h4 className="font-display text-2xl leading-snug text-foreground max-w-xs">{item.feature.title}</h4>
+            {item.feature.cta && (
+              <Link to={item.feature.cta.to} onClick={onClose} className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-foreground/90 transition-colors">
+                {item.feature.cta.label} →
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+  
+  // Default layout for other menus
   return (
     <div className="grid md:grid-cols-[1.2fr_1fr]">
       <div className="p-8 md:p-10">
@@ -272,7 +393,7 @@ function MegaPanel({ item }: { item: MenuItem }) {
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
             >
-              <Link to={l.to} className="group flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-muted transition-colors">
+              <Link to={l.to} onClick={onClose} className="group flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-muted transition-colors">
                 <span className="font-medium">{l.label}</span>
                 <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-primary">→</span>
               </Link>
@@ -284,7 +405,7 @@ function MegaPanel({ item }: { item: MenuItem }) {
         <div className="relative bg-gradient-to-br from-secondary/30 via-accent/40 to-primary/20 p-10 flex flex-col justify-end min-h-[220px]">
           <h4 className="font-display text-2xl leading-snug text-foreground max-w-xs">{item.feature.title}</h4>
           {item.feature.cta && (
-            <Link to={item.feature.cta.to} className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-foreground/90 transition-colors">
+            <Link to={item.feature.cta.to} onClick={onClose} className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-foreground/90 transition-colors">
               {item.feature.cta.label} →
             </Link>
           )}
