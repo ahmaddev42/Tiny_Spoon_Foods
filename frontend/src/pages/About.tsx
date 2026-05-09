@@ -40,11 +40,11 @@ export default function About() {
   return (
     <>
       {/* HERO SECTION */}
-      <section id="introduction" className="relative h-[60vh] min-h-[460px] overflow-hidden">
+      <section id="introduction" className="relative h-[70vh] min-h-[560px] overflow-hidden pt-24">
         <img src={heroImg} alt="About Tiny Spoon Foods" className="absolute inset-0 h-full w-full object-cover" width={1920} height={1080} />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-foreground/30" />
-        <div className="relative mx-auto max-w-7xl px-5 md:px-8 h-full flex items-end pb-12 text-background">
-          <div className="max-w-4xl mb-8">
+        <div className="relative mx-auto max-w-7xl px-5 md:px-8 h-full flex items-end pb-16 text-background">
+          <div className="max-w-4xl mb-12">
             <Reveal>
               <h1 className="font-display text-5xl md:text-7xl leading-[1.05]">About Tiny Spoon Foods</h1>
               <p className="mt-6 text-lg md:text-xl text-background/90 leading-relaxed max-w-3xl">
