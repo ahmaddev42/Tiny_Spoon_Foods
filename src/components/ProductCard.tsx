@@ -2,8 +2,19 @@ import { Link } from "react-router-dom";
 import type { Product } from "@/data/products";
 import { motion } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    toast.success(`${product.name} added to cart!`, {
+      description: `CAD $${product.price.toFixed(2)}`,
+    });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 32 }}
@@ -50,7 +61,10 @@ export function ProductCard({ product, index }: { product: Product; index: numbe
           </div>
           
           <div className="flex gap-2">
-            <button className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+            <button 
+              onClick={handleAddToCart}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
               <ShoppingBag size={16} /> Add to Cart
             </button>
           </div>

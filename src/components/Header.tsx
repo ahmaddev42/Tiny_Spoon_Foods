@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
 import logo from "@/assets/tiny-spoon-foods.png";
 
 type MenuKey = "shop" | "nutrition" | "about" | "guide";
@@ -90,6 +91,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [mobile, setMobile] = useState(false);
+  const { totalItems } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -143,10 +145,23 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link to="/shop" className="hidden md:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors">
+            <Link 
+              to="/shop" 
+              onClick={() => setOpen(null)}
+              className="hidden md:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors relative"
+            >
               <ShoppingBag size={16} /> Cart
+              {totalItems > 0 && (
+                <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+                  {totalItems}
+                </span>
+              )}
             </Link>
-            <Link to="/shop" className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+            <Link 
+              to="/shop" 
+              onClick={() => setOpen(null)}
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
               <ShoppingBag size={16} /> Shop Now
             </Link>
             <button 
