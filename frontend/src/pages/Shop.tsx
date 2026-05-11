@@ -30,7 +30,18 @@ export default function Shop() {
             <p className="mt-5 max-w-3xl text-foreground/75 text-lg leading-relaxed">
               Explore nutrient-rich infant purees, toddler meals, healthy snacks, and nutrition-focused products designed for growing Canadian families
             </p>
-            <button className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+            <button 
+              onClick={() => {
+                const element = document.getElementById('infant-purees');
+                if (element) {
+                  const headerOffset = 100;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                  window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+              }}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
               <ShoppingBag size={18} /> Shop Products
             </button>
           </Reveal>
@@ -179,7 +190,18 @@ export default function Shop() {
             <p className="mt-6 text-lg text-foreground/75">
               Explore premium infant and toddler foods designed for growing Canadian families
             </p>
-            <button className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+            <button 
+              onClick={() => {
+                const element = document.getElementById('infant-purees');
+                if (element) {
+                  const headerOffset = 100;
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                  window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+              }}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+            >
               Shop Now →
             </button>
           </Reveal>

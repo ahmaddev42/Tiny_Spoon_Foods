@@ -133,20 +133,22 @@ export function Header() {
 
           <nav className="hidden lg:flex items-center gap-1">
             {MENUS.map((m) => (
-              <button
+              <Link
                 key={m.key}
+                to={m.to}
                 onMouseEnter={() => setOpen(m.key)}
+                onClick={() => setOpen(null)}
                 className="group inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
               >
                 {m.label}
                 <ChevronDown size={14} className={`transition-transform ${open === m.key ? "rotate-180" : ""}`} />
-              </button>
+              </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
             <Link 
-              to="/shop" 
+              to="/cart" 
               onClick={() => setOpen(null)}
               className="hidden md:inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-muted transition-colors relative"
             >
@@ -266,13 +268,25 @@ export function Header() {
                     </motion.div>
                   ))}
                   
-                  {/* Mobile Shop Button */}
+                  {/* Mobile Cart & Shop Buttons */}
                   <motion.div 
-                    className="pt-6 border-t"
+                    className="pt-6 border-t space-y-3"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 }}
                   >
+                    <Link 
+                      to="/cart" 
+                      onClick={() => setMobile(false)}
+                      className="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-4 text-base font-medium hover:bg-muted transition-colors w-full active:scale-95 relative"
+                    >
+                      <ShoppingBag size={20} /> Cart
+                      {totalItems > 0 && (
+                        <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                          {totalItems}
+                        </span>
+                      )}
+                    </Link>
                     <Link 
                       to="/shop" 
                       onClick={() => setMobile(false)}

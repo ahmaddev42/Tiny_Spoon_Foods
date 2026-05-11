@@ -25,6 +25,9 @@ export function useScrollToHash() {
             }, 100);
 
             return () => clearTimeout(timer);
+        } else {
+            // If no hash, scroll to top
+            window.scrollTo(0, 0);
         }
     }, [location.hash, location.pathname]);
 }
